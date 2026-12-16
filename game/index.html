@@ -36,7 +36,7 @@ function sky(c,top,bottom){const g=c.createLinearGradient(0,0,0,H);g.addColorSto
 function circle(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
 function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}
 function tri(c,x,y,w,h,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x+w/2,y-h);c.lineTo(x+w,y);c.closePath();c.fill();}
-function lantern(c,x,y,col){c.strokeStyle='#3a2c14';c.beginPath();c.moveTo(x,y-26);c.lineTo(x,y-12);c.stroke();c.fillStyle=col;c.beginPath();c.ellipse(x,y,13,16,0,0,7);c.fill();c.strokeStyle='rgba(90,40,0,.55)';for(let i=-2;i<=2;i++){c.beginPath();c.ellipse(x,y,Math.abs(i)*5+2,16,0,0,7);c.stroke();}circle(c,x,y,4,'#fff3c4');}
+function lantern(c,x,y,col){const g=c.createRadialGradient(x,y,2,x,y,46);g.addColorStop(0,'rgba(255,200,90,.32)');g.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,46,0,7);c.fill();c.strokeStyle='#3a2c14';c.beginPath();c.moveTo(x,y-26);c.lineTo(x,y-12);c.stroke();c.fillStyle=col;c.beginPath();c.ellipse(x,y,13,16,0,0,7);c.fill();c.strokeStyle='rgba(90,40,0,.55)';for(let i=-2;i<=2;i++){c.beginPath();c.ellipse(x,y,Math.abs(i)*5+2,16,0,0,7);c.stroke();}circle(c,x,y,4,'#fff3c4');}
 function stars(c,n,seed){let s=seed;c.fillStyle='#fffbe8';for(let i=0;i<n;i++){s=(s*1103515245+12345)%2147483648;const x=s%W;s=(s*1103515245+12345)%2147483648;const y=s%150;c.globalAlpha=.4+(s%60)/100;c.fillRect(x,y,2,2);}c.globalAlpha=1;}
 
 const LEVELS=[
@@ -46,8 +46,8 @@ const LEVELS=[
  {x:300,y:120,r:26,label:'a gull vanished'},
  {x:210,y:210,r:28,label:'the lighthouse stripes flipped'},
  {x:400,y:320,r:26,label:'a buoy appeared'},
- {x:70,y:90,r:26,label:'a cloud lost its friend'},
- {x:345,y:255,r:26,label:'the sail gained a stripe'}],
+ {x:128,y:74,r:28,label:'a cloud lost its friend'},
+ {x:352,y:252,r:30,label:'the sail gained a stripe'}],
  paint(c,d){
   sky(c,'#2e4a7a','#f2b879');circle(c,452,62,d.has(0)?40:27,'#ffd76e');circle(c,452,62,d.has(0)?30:20,'#ffeeb0');
   rect(c,0,250,W,140,'#1d4e6b');c.fillStyle='rgba(255,215,110,.5)';for(let i=0;i<26;i++)c.fillRect(400+((i*37)%110),258+i*5,26,2);
@@ -71,13 +71,13 @@ const LEVELS=[
  {x:90,y:70,r:30,label:'the moon changed phase'},
  {x:260,y:300,r:34,label:'the campfire grew'},
  {x:420,y:180,r:28,label:'an owl appeared'},
- {x:150,y:215,r:28,label:'the tent door opened'},
- {x:350,y:330,r:26,label:'a mushroom multiplied'},
+ {x:156,y:291,r:30,label:'the tent door opened'},
+ {x:356,y:338,r:32,label:'a mushroom multiplied'},
  {x:480,y:90,r:26,label:'a star went out'},
- {x:200,y:120,r:26,label:'the pine lost its top'}],
+ {x:200,y:202,r:26,label:'the pine lost its top'}],
  paint(c,d){
-  sky(c,'#0d1b33','#274b3a');stars(c,d.has(5)?60:61,42);
-  if(d.has(5)){circle(c,480,90,9,'#0d1b33');}
+  sky(c,'#0d1b33','#274b3a');stars(c,60,42);
+  if(!d.has(5)){c.fillStyle='#fffbe8';c.beginPath();for(let i=0;i<10;i++){const a=-1.57+i*.628,r=i%2?3.5:8;c[i?'lineTo':'moveTo'](480+Math.cos(a)*r,90+Math.sin(a)*r);}c.closePath();c.fill();}
   circle(c,90,70,26,'#f4ecd0');if(d.has(0))circle(c,104,62,22,'#13253f');
   rect(c,0,320,W,70,'#17301f');
   const pine=(x,y,s,top)=>{rect(c,x-4*s,y-30*s,8*s,30*s,'#4a3220');tri(c,x-34*s,y-24*s,68*s,60*s,'#1e5c3a');tri(c,x-27*s,y-62*s,54*s,52*s,'#26734a');if(top)tri(c,x-19*s,y-96*s,38*s,44*s,'#2f8a58');};
@@ -111,8 +111,7 @@ const LEVELS=[
   const win=(x,y,lit)=>rect(c,x,y,22,28,lit?'#ffd76e':'#241838');
   win(40,150,true);win(90,150,false);win(40,210,false);win(90,210,true);
   win(405,140,true);win(450,140,false);win(405,200,false);win(450,200,true);
-  if(d.has(4))win(349,76,true);else win(349,76,false);
-  rect(c,330,60,60,285,'#2e2050');
+  rect(c,330,60,60,285,'#2e2050');win(349,76,d.has(4));
   // stall
   rect(c,170,230,180,115,'#6b4a2f');
   for(let i=0;i<6;i++){const col=(i%2===0)!==d.has(1)?'#c0392b':'#f5eeda';c.fillStyle=col;c.beginPath();c.moveTo(160+i*34,232);c.lineTo(177+i*34,196);c.lineTo(194+i*34,232);c.closePath();c.fill();}
@@ -132,11 +131,24 @@ const LEVELS=[
 ];
 
 let level=0,found=new Set(),score=0,hints=3,seconds=0,timer=null,playing=false,hintMark=null,wrongMarks=[];
+let levelStartScore=0,particles=[],popups=[],ringAnim={},lastFindAt=0,combo=0,wrongTimes=[],lockUntil=0,levelStartSec=0,hintsUsed=0;
+const TIER=[50,100,100,150,100,150,200]; // per-diff points by subtlety
+function burst(x,y){for(let i=0;i<14;i++){const a=Math.random()*6.28,v=1+Math.random()*2.4;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:Date.now()});}}
+function popup(x,y,text,col){popups.push({x,y,text,col:col||'#7CFC98',t:Date.now()});}
+function clutter(c,seed,n,y0,y1,col){let s=seed;c.fillStyle=col;for(let i=0;i<n;i++){s=(s*1103515245+12345)%2147483648;const x=s%W;s=(s*1103515245+12345)%2147483648;const y=y0+s%(y1-y0);c.globalAlpha=.12+(s%30)/100;c.fillRect(x,y,3+(s%9),2);}c.globalAlpha=1;}
+function glow(c,x,y,r){const g=c.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,'rgba(255,200,90,.35)');g.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
 function draw(){
   const L=LEVELS[level];
   ctxs.forEach((c,i)=>{c.clearRect(0,0,W,H);L.paint(c,i===1?new Set(L.diffs.map((_,j)=>j)):new Set());
-    found.forEach(j=>{const d=L.diffs[j];c.strokeStyle='#7CFC98';c.lineWidth=3;c.beginPath();c.arc(d.x,d.y,d.r,0,7);c.stroke();c.lineWidth=1;});
-    if(hintMark&&Date.now()-hintMark.t<1600){const d=L.diffs[hintMark.j];c.strokeStyle='#ffd76e';c.lineWidth=3;c.setLineDash([6,5]);c.beginPath();c.arc(d.x,d.y,d.r+10,0,7);c.stroke();c.setLineDash([]);c.lineWidth=1;}
+    clutter(c,1000+level*77,46,300,385,'#ffffff');clutter(c,555+level*31,30,10,140,'#ffe9b0');
+    found.forEach(j=>{const d=L.diffs[j];const t=Math.min(1,(Date.now()-(ringAnim[j]||0))/280);const e=1-Math.pow(1-t,3);
+      c.strokeStyle='#7CFC98';c.lineWidth=3;c.beginPath();c.arc(d.x,d.y,d.r,-1.57,-1.57+e*6.283);c.stroke();
+      c.strokeStyle='rgba(124,252,152,.35)';c.beginPath();c.arc(d.x,d.y,d.r+5,-1.57,-1.57+e*6.283);c.stroke();c.lineWidth=1;});
+    particles=particles.filter(p=>Date.now()-p.t<650);
+    particles.forEach(p=>{const k=(Date.now()-p.t)/16;c.fillStyle='rgba(255,215,110,'+(1-(Date.now()-p.t)/650)+')';c.beginPath();c.arc(p.x+p.vx*k,p.y+p.vy*k+k*k*.04,2.4,0,7);c.fill();});
+    popups=popups.filter(p=>Date.now()-p.t<1100);
+    popups.forEach(p=>{const k=(Date.now()-p.t)/1100;c.fillStyle=p.col;c.globalAlpha=1-k;c.font='bold 19px Georgia';c.textAlign='center';c.fillText(p.text,p.x,p.y-k*38);c.globalAlpha=1;c.textAlign='left';});
+    if(hintMark&&Date.now()-hintMark.t<1600){const d=L.diffs[hintMark.j];const k=(Date.now()-hintMark.t)/1600;const rr=120-(120-d.r-8)*k;c.strokeStyle='#ffd76e';c.lineWidth=3;c.setLineDash([6,5]);c.beginPath();c.arc(d.x+14,d.y-10,rr,0,7);c.stroke();c.setLineDash([]);c.lineWidth=1;}
     wrongMarks=wrongMarks.filter(m=>Date.now()-m.t<700);
     wrongMarks.forEach(m=>{if(m.side!==i)return;c.strokeStyle='#ff6b6b';c.lineWidth=3;c.beginPath();c.moveTo(m.x-9,m.y-9);c.lineTo(m.x+9,m.y+9);c.moveTo(m.x+9,m.y-9);c.lineTo(m.x-9,m.y+9);c.stroke();c.lineWidth=1;});
   });
@@ -145,31 +157,43 @@ function draw(){
   $('score').textContent=score;$('hints').textContent=hints;
   $('time').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 }
-function startLevel(n){level=n;found=new Set();hints=3;hintMark=null;wrongMarks=[];$('msg').textContent=LEVELS[n].name+': find '+LEVELS[n].diffs.length+' differences.';draw();}
+function startLevel(n){level=n;found=new Set();hints=3;hintsUsed=0;combo=0;ringAnim={};particles=[];popups=[];levelStartSec=seconds;levelStartScore=score;hintMark=null;wrongMarks=[];$('msg').textContent=LEVELS[n].name+': find '+LEVELS[n].diffs.length+' differences.';draw();}
 function startGame(){score=0;seconds=0;playing=true;$('overlay').classList.add('hidden');clearInterval(timer);timer=setInterval(()=>{if(playing){seconds++;draw();}},1000);startLevel(0);}
 function levelDone(){
-  const bonus=Math.max(0,300-seconds*0)+hints*50;score+=200+bonus;sfx.win();
+  const par=[150,120,100][level];const took=seconds-levelStartSec;const bonus=Math.max(0,par-took)*5+hints*50;score+=200+bonus;sfx.win();
   if(level+1<LEVELS.length){transitioning=true;$('msg').textContent='Level clear! +'+(200+bonus)+' — next scene…';draw();setTimeout(()=>{transitioning=false;startLevel(level+1);},1600);}
   else{playing=false;clearInterval(timer);$('ovTitle').textContent='All lanterns lit! 🏮';$('ovText').textContent='You found every difference in '+Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s. Final score: '+score+'.';$('startBtn').textContent='Play again';$('overlay').classList.remove('hidden');}
 }
 let transitioning=false;
 function click(side,e){
-  if(!playing||transitioning)return;const r=cvs[side].getBoundingClientRect();
+  if(!playing||transitioning||Date.now()<lockUntil)return;const r=cvs[side].getBoundingClientRect();
   const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
   const L=LEVELS[level];
   for(const j of found){const d=L.diffs[j];if(Math.hypot(x-d.x,y-d.y)<=d.r)return;}
   let best=-1,bestDist=1e9;
   for(let j=0;j<L.diffs.length;j++){if(found.has(j))continue;const d=L.diffs[j];const dist=Math.hypot(x-d.x,y-d.y);
     if(dist<=d.r&&dist<bestDist){best=j;bestDist=dist;}}
-  if(best>=0){found.add(best);score+=100;sfx.good();if(hintMark&&hintMark.j===best)hintMark=null;$('msg').textContent='Found: '+L.diffs[best].label+' ('+found.size+'/'+L.diffs.length+')';draw();if(found.size===L.diffs.length)levelDone();return;}
-  score=Math.max(0,score-25);seconds+=5;sfx.bad();wrongMarks.push({side,x,y,t:Date.now()});$('msg').textContent='Not a difference. −25 points, +5 seconds.';draw();setTimeout(draw,720);
+  if(best>=0){found.add(best);ringAnim[best]=Date.now();
+    const now=Date.now();combo=(now-lastFindAt<4000)?combo+1:0;lastFindAt=now;
+    const pts=Math.round((TIER[best]||100)*(combo>=1?1.5:1));score+=pts;
+    const PENTA=[0,2,4,7,9,12,14,16];beep(523*Math.pow(2,PENTA[Math.min(combo,7)]/12),.22);setTimeout(()=>beep(784*Math.pow(2,PENTA[Math.min(combo,7)]/12),.25),80);
+    burst(L.diffs[best].x,L.diffs[best].y);popup(L.diffs[best].x,L.diffs[best].y-14,'+'+pts+(combo>=1?' Combo x1.5':''));
+    if(hintMark&&hintMark.j===best)hintMark=null;
+    $('msg').textContent='Found: '+L.diffs[best].label+' ('+found.size+'/'+L.diffs.length+')';
+    let frames=0;const anim=()=>{draw();if(++frames<22)requestAnimationFrame(anim);};anim();
+    if(found.size===L.diffs.length)setTimeout(levelDone,650);return;}
+  combo=0;score=Math.max(0,score-25);seconds+=5;sfx.bad();wrongMarks.push({side,x,y,t:Date.now()});popup(x,y-12,'+5s','#ff6b6b');
+  wrongTimes=wrongTimes.filter(t=>Date.now()-t<2000);wrongTimes.push(Date.now());
+  if(wrongTimes.length>=3){lockUntil=Date.now()+1000;wrongTimes=[];$('msg').textContent='Too many wild clicks — lanterns dim for a second.';}
+  else $('msg').textContent='Not a difference. −25 points, +5 seconds.';
+  draw();setTimeout(draw,720);
 }
 cvs.forEach((c,i)=>c.addEventListener('click',e=>click(i,e)));
-function useHint(){if(!playing||hints<=0)return;const L=LEVELS[level];const rest=L.diffs.map((_,j)=>j).filter(j=>!found.has(j));if(!rest.length)return;hints--;score=Math.max(0,score-40);hintMark={j:rest[Math.floor(Math.random()*rest.length)],t:Date.now()};sfx.hint();$('msg').textContent='Hint: look inside the dashed ring. −40 points.';draw();setTimeout(draw,1650);}
+function useHint(){if(!playing||hints<=0)return;const L=LEVELS[level];const rest=L.diffs.map((_,j)=>j).filter(j=>!found.has(j));if(!rest.length)return;hints--;const cost=[40,70,100][hintsUsed++]||100;score=Math.max(0,score-cost);hintMark={j:rest[Math.floor(Math.random()*rest.length)],t:Date.now()};sfx.hint();$('msg').textContent='Hint: the ring is closing in. −'+cost+' points.';let f=0;const anim=()=>{draw();if(++f<50)requestAnimationFrame(anim);};anim();}
 $('hintBtn').onclick=useHint;
-$('restartBtn').onclick=()=>{if(playing)startLevel(level);};
+$('restartBtn').onclick=()=>{if(playing&&!transitioning){score=levelStartScore;startLevel(level);}};
 $('startBtn').onclick=startGame;
-document.addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')useHint();if(e.key==='r'||e.key==='R'){if(playing)startLevel(level);}if(e.key==='Enter'&&!playing)startGame();});
+document.addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')useHint();if(e.key==='r'||e.key==='R'){if(playing&&!transitioning){score=levelStartScore;startLevel(level);}}if(e.key==='Enter'&&!playing)startGame();});
 // screenshot modes: ?shot=start|play|end
 const shot=new URLSearchParams(location.search).get('shot');
 if(shot==='play'){playing=true;seconds=83;score=400;hints=2;startLevel(0);found=new Set([0,1,3,5]);$('msg').textContent='Found: the lighthouse stripes flipped (4/7)';draw();}
