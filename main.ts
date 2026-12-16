@@ -1,4 +1,6 @@
-// Twin Lanterns — dossier builder entrypoint.
+// Twin Lanterns v2 — dossier builder entrypoint.
+// v2: fixed four unreachable/misplaced differences, animated found rings,
+// particle bursts, combo scoring, escalating hint costs, anti-spam lock.
 // Copies game/ and screenshots/ into the output directory, validates the
 // entry's own files, and writes dossier.json using the vendored helper.
 // Run locally:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
